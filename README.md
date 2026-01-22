@@ -1,10 +1,10 @@
 # Multi-Agent Orchestrator com Google ADK
 
-Esta aplicação foi desenvolvida utilizando o **Google Agent Development Kit (ADK)**. A aplicação demonstra a implementação de uma arquitetura de sistema multiagente baseada no padrão *"Agent as a Tool"* (Agente como Ferramenta).
+Esta aplicação foi desenvolvida utilizando o **Google Agent Development Kit (ADK)**. Ela demonstra a implementação de uma arquitetura de sistema multiagente baseada no padrão *"Agent as a Tool"* (Agente como Ferramenta).
 
-O sistema opera através de um **Agente Orquestrador** central que, dependendo da natureza da pergunta do usuário, decide delegar a tarefa para um agente especialista em documentação corporativa (Vertex AI Search) ou para um agente de busca na web (Google Search), ou fazer uma busca híbrida entra as duas fontes.
+O sistema opera através de um **Agente Orquestrador** central que, dependendo da natureza da pergunta do usuário, decide delegar a tarefa para um agente especialista em documentação corporativa (Vertex AI Search), para um agente de busca na web (Google Search), ou realizar uma busca híbrida combinando as duas fontes.
 
-**Importante:** Esta é uma aplicação de teste para demonstrar capacidades de orquestração multiagente e uso de tools nativas do Google Cloud.
+> **Importante:** Esta é uma aplicação de teste para demonstrar capacidades de orquestração multiagente e uso de tools nativas do Google Cloud.
 
 ## Arquitetura da Solução
 
@@ -24,7 +24,7 @@ O fluxo da aplicação funciona da seguinte maneira:
     * Equipado com a tool nativa `Google Search`.
     * **Função**: Realiza buscas na web aberta para responder a perguntas gerais ou eventos recentes.
 
-## Pré-requisitos de execução
+## Pré-requisitos
 
 Antes de executar, certifique-se de ter:
 * Um projeto no Google Cloud Platform (GCP) com a API do Vertex AI habilitada.
@@ -39,16 +39,25 @@ Antes de executar, certifique-se de ter:
     
     # Linux/Mac
     source venv/bin/activate
+    
+    # Windows
+    venv\Scripts\activate
+    ```
 
 2.  **Instale as dependências:**
-    
     ```bash
     pip install -r requirements.txt
     ```
 
 3.  **Configure as variáveis de ambiente:**
+    Crie um arquivo `.env` na raiz do projeto e preencha com suas configurações:
     
-    Crie um arquivo `.env` na raiz do projeto e preencha com suas configurações, se baseando no exemplo fornecido:
+    ```ini
+    MODEL=gemini-2.5-pro
+    PROJECT_ID=seu-project-id
+    LOCATION=us-central1
+    VERTEX_DATASTORE=seu-datastore-id
+    ```
 
 ## Como Executar
 
@@ -56,5 +65,4 @@ Esta aplicação foi desenvolvida para ser testada através da interface web do 
 
 Inicie a aplicação:
 ```bash
-adk web 
-```
+adk web
